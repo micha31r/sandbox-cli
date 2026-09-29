@@ -190,6 +190,9 @@ in, so it needs a registry that allows downloads without one.
 - `.venv` and `node_modules` in the folder contain platform-specific binaries.
   If you also use them from macOS or Windows, the sandbox (Linux) and your
   machine will keep rebuilding each other's copies.
+- If dragging doesn't select text (tmux or an agent has captured the mouse),
+  press ⌘R in macOS Terminal to turn off mouse reporting, then drag and ⌘C.
+  In Windows Terminal, hold Shift while dragging, then Ctrl+C.
 - The global `eslint` and `prettier` are for quick use. In a project, the
   agent should run the project's own versions (`npm run lint`, `npx eslint`).
 - On Windows, a folder on a Windows drive is shared into the Linux VM, which
