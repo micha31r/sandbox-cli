@@ -129,6 +129,11 @@ keeps its own home volume, so it never sees what the image puts there. To
 include a new tool in the version report, add a line to `sandbox-versions` in
 the `Dockerfile`.
 
+`sandbox-claude.md` holds coding-style instructions for Claude in every
+sandbox. The image installs it as `/etc/claude-code/CLAUDE.md`, which Claude
+Code reads in addition to the user's and the project's own CLAUDE.md. Edit it,
+then run `sandbox update`.
+
 ## Logging in
 
 Each sandbox has its own home, so you log in once per sandbox and the login

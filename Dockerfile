@@ -72,6 +72,10 @@ RUN curl -fsSL https://claude.ai/install.sh | bash \
  && install -m 0755 "$(readlink -f /root/.local/bin/claude)" /usr/local/bin/claude \
  && rm -rf /root/.local /root/.claude /root/.claude.json
 
+# Coding style for Claude in every sandbox. Claude Code reads this system-wide
+# CLAUDE.md in addition to the user's and the project's own.
+COPY sandbox-claude.md /etc/claude-code/CLAUDE.md
+
 # Non-root user with the host user's uid/gid, so files the agent creates in the
 # mounted folder belong to you. Passwordless sudo lets it apt-get install
 # extras; those last until the sandbox is next updated.
