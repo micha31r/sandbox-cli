@@ -5,7 +5,7 @@ see **one folder**. It runs on macOS, Linux and Windows, and one command updates
 everything in it:
 
 - **Agents:** Claude Code and GitHub Copilot CLI
-- **Python 3.14:** uv, ruff (lint and format), pyright (type checking)
+- **Python 3.15:** uv, ruff (lint and format), pyright (type checking)
 - **Node.js LTS:** npm, pnpm and yarn (through corepack), TypeScript (`tsc`),
   `tsx`, ESLint, Prettier
 - **Language servers** for agents' code intelligence plugins:
@@ -95,7 +95,7 @@ prints what changed:
 New sandboxes now get:
   claude      2.1.270 -> 2.1.282
   copilot     1.0.88
-  python      3.14.7
+  python      3.14.7 -> 3.15.3
   node        24.21.0
   ...
 ```

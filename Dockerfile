@@ -11,7 +11,7 @@
 # system-wide, not under /home/agent. Each sandbox's home is a persistent
 # volume, so anything the image puts there never reaches existing sandboxes.
 
-ARG PYTHON_VERSION=3.14
+ARG PYTHON_VERSION=3.15
 
 FROM node:lts-trixie-slim AS node
 FROM ghcr.io/astral-sh/uv:latest AS uv
