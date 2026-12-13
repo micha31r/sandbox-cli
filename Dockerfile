@@ -45,6 +45,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 #   @github/copilot   GitHub Copilot CLI (`copilot`)
 #   typescript, tsx   `tsc`, and `tsx` to run .ts files directly
 #   eslint, prettier  JS/TS linter and formatter
+#   vercel            Vercel CLI (`vercel`, `vc`)
 #   typescript-language-server, pyright
 #                     language servers for code intelligence plugins. The first
 #                     wraps the tsserver of a project's own TypeScript 6 or older;
@@ -57,7 +58,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 ARG NPM_CONFIG_REGISTRY
 RUN npm install --global \
         @github/copilot corepack eslint prettier pyright tsx typescript \
-        typescript-language-server \
+        typescript-language-server vercel \
  && corepack enable \
  && rm -rf /root/.npm
 
@@ -103,6 +104,7 @@ echo "prettier $(prettier --version)"
 echo "pyright $(pyright --version | cut -d' ' -f2)"
 echo "uv $(uv --version | cut -d' ' -f2)"
 echo "ruff $(ruff --version | cut -d' ' -f2)"
+echo "vercel $(vercel --version 2>&1 | grep -oE '[0-9]+(\.[0-9]+)+' | head -n1)"
 echo "git $(git --version | cut -d' ' -f3)"
 echo "gh $(gh --version | head -n1 | cut -d' ' -f3)"
 EOF

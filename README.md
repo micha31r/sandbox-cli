@@ -11,7 +11,8 @@ everything in it:
 - **Language servers** for agents' code intelligence plugins:
   `typescript-language-server` (projects on TypeScript 6 or older),
   `tsc --lsp --stdio` (TypeScript 7) and `pyright-langserver`
-- **Tools:** git, the GitHub CLI, ripgrep, jq, tmux, build-essential and more
+- **Tools:** git, the GitHub CLI, the Vercel CLI, ripgrep, jq, tmux,
+  build-essential and more
 
 ```
 sandbox create [NAME] [--dir DIR]   create a sandbox for DIR (default: current folder)
@@ -108,7 +109,7 @@ Recreating a sandbox keeps:
 
 - **the folder**, which is bind-mounted from your machine;
 - **the home directory** (`/home/agent`), a per-sandbox Docker volume that holds
-  the Claude and Copilot logins and settings, shell history, git config,
+  the Claude, Copilot and Vercel logins and settings, shell history, git config,
   `uv tool` and `npm -g` installs.
 
 Anything else is reset, such as packages the agent installed with
