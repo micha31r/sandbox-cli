@@ -43,6 +43,7 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 # Global npm tools. These go under /usr/local: the ENV below that points
 # `npm install -g` at the home volume only applies after this point.
 #   @github/copilot   GitHub Copilot CLI (`copilot`)
+#   opencode-ai       OpenCode (`opencode`), for local models
 #   typescript, tsx   `tsc`, and `tsx` to run .ts files directly
 #   eslint, prettier  JS/TS linter and formatter
 #   vercel            Vercel CLI (`vercel`, `vc`)
@@ -57,8 +58,8 @@ RUN ln -s ../lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
 #   registry is blocked. Unset otherwise, so npm uses the public one.
 ARG NPM_CONFIG_REGISTRY
 RUN npm install --global \
-        @github/copilot corepack eslint prettier pyright tsx typescript \
-        typescript-language-server vercel \
+        @github/copilot corepack eslint opencode-ai prettier pyright tsx \
+        typescript typescript-language-server vercel \
  && corepack enable \
  && rm -rf /root/.npm
 
@@ -75,6 +76,10 @@ RUN curl -fsSL https://claude.ai/install.sh | bash \
 # Coding style for Claude in every sandbox. Claude Code reads this system-wide
 # CLAUDE.md in addition to the user's and the project's own.
 COPY sandbox-claude.md /etc/claude-code/CLAUDE.md
+
+# OpenCode uses only the Ollama server on the host, so code never goes to a
+# hosted model by accident. Settings here override the user's and the project's.
+COPY opencode.json /etc/opencode/opencode.json
 
 # Non-root user with the host user's uid/gid, so files the agent creates in the
 # mounted folder belong to you. Passwordless sudo lets it apt-get install
@@ -98,6 +103,7 @@ COPY --chmod=0755 <<'EOF' /usr/local/bin/sandbox-versions
 #!/bin/sh
 echo "claude $(claude --version | cut -d' ' -f1)"
 echo "copilot $(copilot --version | head -n1 | grep -oE '[0-9]+(\.[0-9]+)+')"
+echo "opencode $(opencode --version)"
 echo "python $(python3 --version | cut -d' ' -f2)"
 echo "node $(node --version | tr -d v)"
 echo "npm $(npm --version)"

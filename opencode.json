@@ -1,0 +1,25 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "autoupdate": false,
+  "instructions": ["/etc/claude-code/CLAUDE.md"],
+  "enabled_providers": ["ollama-host"],
+  "model": "ollama-host/qwen3.6:35b-mlx",
+  "provider": {
+    "ollama-host": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (your machine)",
+      "options": {
+        "baseURL": "http://host.docker.internal:11434/v1"
+      },
+      "models": {
+        "qwen3.6:35b-mlx": {
+          "name": "qwen3.6:35b-mlx",
+          "limit": {
+            "context": 102400,
+            "output": 16384
+          }
+        }
+      }
+    }
+  }
+}

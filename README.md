@@ -4,7 +4,7 @@ A small wrapper around Docker that gives an AI agent a container which can only
 see **one folder**. It runs on macOS, Linux and Windows, and one command updates
 everything in it:
 
-- **Agents:** Claude Code and GitHub Copilot CLI
+- **Agents:** Claude Code, GitHub Copilot CLI, and OpenCode for local models
 - **Python 3.15:** uv, ruff (lint and format), pyright (type checking)
 - **Node.js LTS:** npm, pnpm and yarn (through corepack), TypeScript (`tsc`),
   `tsx`, ESLint, Prettier
@@ -81,6 +81,7 @@ sandbox create
 sandbox shell                                          # a bash shell in /workspace/my-app
 sandbox shell -- claude --dangerously-skip-permissions  # or run the agent directly
 sandbox shell -- copilot --allow-all                    # or Copilot
+sandbox shell -- opencode                               # or a local model
 ```
 
 ## Updating
@@ -151,6 +152,30 @@ into the sandbox:
 agent your GitHub access; run `gh auth login` inside a sandbox if you want
 that. Your git `user.name`, `user.email` and `core.autocrlf` are copied in at
 creation, so the agent can commit.
+
+## Local models
+
+OpenCode runs on a model served by [Ollama](https://ollama.com) on your machine.
+Start Ollama there first, then run OpenCode in any sandbox:
+
+```sh
+sandbox shell -- opencode
+```
+
+If Ollama isn't running, OpenCode still opens. It shows a connection error and
+keeps retrying when you send a message. Nothing else in the sandbox is affected.
+
+Claude, Copilot and OpenCode can all run in the same sandbox, even at the same
+time, so a sandbox isn't tied to one of them.
+
+`opencode.json` sets the model, its context size and Ollama's address
+(`http://host.docker.internal:11434`). Change the model and context size there
+to match what your server runs, then run `sandbox update`. It allows no other
+provider, so OpenCode can't send your code to a hosted model, even when
+`ANTHROPIC_API_KEY` is set.
+
+`host.docker.internal` is provided by Docker Desktop. Docker Engine on Linux
+doesn't set it up by itself, so OpenCode can't reach Ollama there.
 
 ## Company package registries
 
